@@ -11,7 +11,7 @@ do
     cut -f 1 $f > $out/fqz
     for s in 0 1 2 3
     do
-        if [ ! -e "$comp.$o" ]
+        if [ ! -e "$comp.$s" ]
         then
             continue
         fi
