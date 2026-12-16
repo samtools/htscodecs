@@ -40,3 +40,12 @@ jobs:
       run: |
         make check || (cat tests/test-suite.log; false)
 
+    # The name tokeniser asks the arithmetic coder for bzip2, so check
+    # it still works when bzip2 support is left out.
+    - name: Check without bzip2
+      if: runner.os == 'Linux'
+      run: |
+        make distclean
+        ./configure --disable-bz2 CC="gcc -fsanitize=address,undefined"
+        make -j6
+        make check || (cat tests/test-suite.log; false)

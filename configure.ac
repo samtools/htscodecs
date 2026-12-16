@@ -104,8 +104,8 @@ if test "$enable_bz2" != no; then
     AC_MSG_ERROR([libbzip2 development files not found.
 
 This is needed for some options of the arithmetic coder.  It can be disabled
-with configure --disable-bz2, but be aware some data streams will become
-unable to be decompressed and arith tests will fail.])
+with configure --disable-bz2, but be aware that arithmetic coder streams
+using bzip2 will then be unable to be decompressed.])
   fi
 fi
 
